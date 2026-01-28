@@ -8,13 +8,21 @@ describe('Admin User Create Test', () => {
 
         // Leave Application Steps//
         cy.get('a[href="/web/index.php/leave/viewLeaveModule"]').click()
-        cy.wait(2000);
-        cy.get('div.oxd-date-wrapper > div.oxd-date-input > i.oxd-icon').eq(0).clear().type('2026-28-01{enter}')
-        cy.get('div.oxd-date-wrapper > div.oxd-date-input > i.oxd-icon').eq(1).click().clear().type('2026-28-01{enter}')
-
-
-
-
+        cy.wait(2000)
+        cy.contains('a', 'My Leave').click()
+        cy.wait(2000)
+        // Open calendar
+        cy.get('i.bi-calendar').eq(0).click()
+        cy.contains('.oxd-calendar-date', '1').click()
+        cy.wait(2000)
+        cy.get('i.bi-calendar').eq(1).click()
+        cy.contains('.oxd-calendar-date', '31').click()
+        cy.wait(2000)
+        cy.get('div.oxd-select-text-input').eq(1).click()
+        cy.contains('div.oxd-select-option', 'CAN - Vacation').click()
+        cy.wait(2000)
+        cy.get('button[type="submit"]').click()
+        cy.wait(2000)
 
     })
 })
