@@ -18,11 +18,16 @@ describe('Admin User Create Test', () => {
         cy.get('i.bi-calendar').eq(1).click()
         cy.contains('.oxd-calendar-date', '31').click()
         cy.wait(2000)
-        cy.get('div.oxd-select-text-input').eq(1).click()
-        cy.contains('div.oxd-select-option', 'CAN - Vacation').click()
-        cy.wait(2000)
-        cy.get('button[type="submit"]').click()
-        cy.wait(2000)
 
+        cy.get('div.oxd-select-text-input').eq(0).click()
+        cy.get('i.--clear').click()
+
+        // // click options by index
+        // cy.get('.oxd-select-dropdown .oxd-select-option').eq(1).click() // Scheduled
+        // cy.get('.oxd-select-dropdown .oxd-select-option').eq(2).click() // Taken
+
+        // // close
+        // cy.get('body').click(0, 0)
+        // cy.wait(2000)
     })
 })
